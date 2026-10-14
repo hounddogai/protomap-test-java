@@ -1,0 +1,19 @@
+package com.acme.finance.closeops.elimination.eliminationpolicy;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record EliminationAuditSequenceRangeRule(int min, int max) implements EliminationAuditRule {
+    @Override
+    public List<String> check(EliminationAudit item) {
+        int value = item.getSequence();
+        List<String> problems = new ArrayList<>();
+        if (value < min) {
+            problems.add(String.format("sequence %s is below %s", value, min));
+        }
+        if (value > max) {
+            problems.add(String.format("sequence %s is above %s", value, max));
+        }
+        return problems;
+    }
+}

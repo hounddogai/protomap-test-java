@@ -1,0 +1,15 @@
+package com.acme.finance.investor.commitment.target;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record ScheduledCommitmentThresholdCodeLengthRule(int maxLength) implements ScheduledCommitmentThresholdRule {
+    @Override
+    public List<String> check(ScheduledCommitmentThreshold item) {
+        int size = item.getCode().length();
+        if (size > maxLength) {
+            return new ArrayList<>(List.of(String.format("code is %s characters, more than %s", size, maxLength)));
+        }
+        return new ArrayList<>();
+    }
+}

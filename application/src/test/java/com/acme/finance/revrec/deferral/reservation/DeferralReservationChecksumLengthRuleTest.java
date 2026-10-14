@@ -1,0 +1,17 @@
+package com.acme.finance.revrec.deferral.reservation;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+class DeferralReservationChecksumLengthRuleTest {
+    @Test
+    void flagsALongChecksum() {
+        DeferralReservationChecksumLengthRule rule = new DeferralReservationChecksumLengthRule(86400);
+        DeferralReservation item = DeferralReservations.newDeferralReservation("x", "y");
+        item.setChecksum("x".repeat(86401));
+        assertEquals(1, rule.check(item).size(), "problems");
+        item.setChecksum("ok");
+        assertEquals(0, rule.check(item).size(), "problems after fixing");
+    }
+}

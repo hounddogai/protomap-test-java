@@ -1,0 +1,15 @@
+package com.acme.finance.credit.covenant.tier;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+class WeightedCovenantTierRequiredLabelRuleTest {
+    @Test
+    void flagsABlankLabel() {
+        WeightedCovenantTierRequiredLabelRule rule = new WeightedCovenantTierRequiredLabelRule("weighted covenant tier needs this field");
+        WeightedCovenantTier item = WeightedCovenantTiers.newWeightedCovenantTier("", "");
+        item.setLabel("  ");
+        assertEquals(1, rule.check(item).size(), "problems");
+    }
+}

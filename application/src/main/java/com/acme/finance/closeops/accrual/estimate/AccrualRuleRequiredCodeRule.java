@@ -1,0 +1,14 @@
+package com.acme.finance.closeops.accrual.estimate;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record AccrualRuleRequiredCodeRule(String message) implements AccrualRuleRule {
+    @Override
+    public List<String> check(AccrualRule item) {
+        if ("".equals(item.getCode().strip())) {
+            return new ArrayList<>(List.of(message));
+        }
+        return new ArrayList<>();
+    }
+}

@@ -1,0 +1,34 @@
+package com.acme.finance.revrec.deferral.estimate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
+class DeferralEstimateTest {
+    @Test
+    void startsInIdle() {
+        DeferralEstimate item = DeferralEstimates.newDeferralEstimate("code-542", "title-134");
+        assertEquals(DeferralEstimateStatus.IDLE, item.getStatus(), "status");
+        assertTrue(!item.isTerminal(), "terminal");
+    }
+
+    @Test
+    void movesToStopped() {
+        DeferralEstimate item = DeferralEstimates.newDeferralEstimate("code-542", "title-134");
+        try {
+            item.moveTo(DeferralEstimateStatus.STOPPED);
+        } catch (RuntimeException failure) {
+            throw new AssertionError("unexpected empty result");
+        }
+        assertEquals(DeferralEstimateStatus.STOPPED, item.getStatus(), "status");
+    }
+
+    @Test
+    void rejectsMovesFromStopped() {
+        DeferralEstimate item = DeferralEstimates.newDeferralEstimate("code-542", "title-134");
+        item.setStatus(DeferralEstimateStatus.STOPPED);
+        assertThrows(RuntimeException.class, () -> item.moveTo(DeferralEstimateStatus.IDLE), "move");
+    }
+}

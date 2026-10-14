@@ -1,0 +1,19 @@
+package com.acme.finance.closeops.reconciliation.cycle;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import org.junit.jupiter.api.Test;
+
+class GlobalReconciliationSummaryViewTest {
+    @Test
+    void showsTheStatusInCapitals() {
+        GlobalReconciliationSummary item = GlobalReconciliationSummaries.newGlobalReconciliationSummary("code-453", "title-131");
+        GlobalReconciliationSummaryView view = GlobalReconciliationSummaryViews.toGlobalReconciliationSummaryView(item);
+        assertEquals(String.valueOf(item.getStatus()).toUpperCase(Locale.ROOT), view.statusLabel(), "status label");
+        assertEquals(2, GlobalReconciliationSummaryViews.toGlobalReconciliationSummaryViews(
+                new ArrayList<>(List.of(item, item))).size(), "views");
+    }
+}

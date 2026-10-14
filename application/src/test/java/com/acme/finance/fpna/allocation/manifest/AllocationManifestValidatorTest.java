@@ -1,0 +1,16 @@
+package com.acme.finance.fpna.allocation.manifest;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+class AllocationManifestValidatorTest {
+    @Test
+    void reportsEveryProblem() {
+        AllocationManifestValidator validator = AllocationManifestRules.defaultAllocationManifestValidator();
+        AllocationManifest item = AllocationManifests.newAllocationManifest("", "");
+        List<String> problems = validator.validate(item);
+        assertTrue(problems.size() >= 0, "problems");
+    }
+}

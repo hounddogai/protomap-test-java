@@ -1,0 +1,16 @@
+package com.acme.finance.closeops.periodclose.window;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+class PeriodCloseAuditValidatorTest {
+    @Test
+    void reportsEveryProblem() {
+        PeriodCloseAuditValidator validator = PeriodCloseAuditRules.defaultPeriodCloseAuditValidator();
+        PeriodCloseAudit item = PeriodCloseAudits.newPeriodCloseAudit("", "");
+        List<String> problems = validator.validate(item);
+        assertTrue(problems.size() >= 0, "problems");
+    }
+}

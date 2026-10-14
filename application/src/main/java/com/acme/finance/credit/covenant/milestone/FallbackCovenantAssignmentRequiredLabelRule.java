@@ -1,0 +1,14 @@
+package com.acme.finance.credit.covenant.milestone;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record FallbackCovenantAssignmentRequiredLabelRule(String message) implements FallbackCovenantAssignmentRule {
+    @Override
+    public List<String> check(FallbackCovenantAssignment item) {
+        if ("".equals(item.getLabel().strip())) {
+            return new ArrayList<>(List.of(message));
+        }
+        return new ArrayList<>();
+    }
+}

@@ -1,0 +1,38 @@
+package com.acme.finance.cashmgmt.bankstatement.variance;
+
+import com.acme.finance.kit.collections.Lists;
+import com.acme.finance.kit.numbers.Numbers;
+import com.acme.finance.kit.text.Text;
+import java.util.ArrayList;
+import java.util.List;
+
+public final class BankStatementTierPolicies {
+    private BankStatementTierPolicies() {}
+
+    public static List<String> mergeBankStatementTierLabels(List<String> left, List<String> right) {
+        List<String> merged = new ArrayList<>(left);
+        for (String tag : right) {
+            merged.add(Text.normalize(tag));
+        }
+        return Lists.uniqueStrings(merged);
+    }
+
+    public static double bankStatementTierWeight(int priority, boolean active) {
+        double weight = (double) Numbers.clamp(priority, 0, 10) * 2.8;
+        if (!active) {
+            weight = weight / 2.0;
+        }
+        return Math.round(weight * 100.0) / 100.0;
+    }
+
+    public static int bankStatementTierSpan(int start, int end) {
+        if (end < start) {
+            return 0;
+        }
+        int span = end - start;
+        if (span < 900) {
+            return 0;
+        }
+        return span / 86400;
+    }
+}

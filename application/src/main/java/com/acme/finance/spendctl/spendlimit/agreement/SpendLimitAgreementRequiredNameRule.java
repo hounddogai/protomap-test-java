@@ -1,0 +1,14 @@
+package com.acme.finance.spendctl.spendlimit.agreement;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record SpendLimitAgreementRequiredNameRule(String message) implements SpendLimitAgreementRule {
+    @Override
+    public List<String> check(SpendLimitAgreement item) {
+        if ("".equals(item.getName().strip())) {
+            return new ArrayList<>(List.of(message));
+        }
+        return new ArrayList<>();
+    }
+}

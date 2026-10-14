@@ -1,0 +1,14 @@
+package com.acme.finance.investor.commitment.commitmentsnapshot;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record ScheduledCommitmentSnapshotRequiredCodeRule(String message) implements ScheduledCommitmentSnapshotRule {
+    @Override
+    public List<String> check(ScheduledCommitmentSnapshot item) {
+        if ("".equals(item.getCode().strip())) {
+            return new ArrayList<>(List.of(message));
+        }
+        return new ArrayList<>();
+    }
+}

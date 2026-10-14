@@ -1,0 +1,8 @@
+package com.acme.finance.closeops.consolidation.segment;
+
+import java.util.List;
+
+/** A rule a consolidation claim must pass. Check returns its problems, or none. */
+public interface ConsolidationClaimRule {
+    List<String> check(ConsolidationClaim item);
+}

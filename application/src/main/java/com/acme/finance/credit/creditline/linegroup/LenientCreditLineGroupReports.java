@@ -1,0 +1,25 @@
+package com.acme.finance.credit.creditline.linegroup;
+
+import com.acme.finance.kit.clock.Clock;
+import com.acme.finance.kit.collections.Lists;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+public final class LenientCreditLineGroupReports {
+    private LenientCreditLineGroupReports() {}
+
+    public static LenientCreditLineGroupReport buildLenientCreditLineGroupReport(String title, List<LenientCreditLineGroup> items, Clock clock) {
+        Map<String, List<LenientCreditLineGroup>> groups = Lists.groupBy(items, entryValue -> entryValue.groupKey());
+        Map<String, Double> totals = new HashMap<>();
+        Map<String, Integer> counts = new HashMap<>();
+        for (Map.Entry<String, List<LenientCreditLineGroup>> entryValue : new TreeMap<>(groups).entrySet()) {
+            String key = entryValue.getKey();
+            List<LenientCreditLineGroup> members = entryValue.getValue();
+            totals.put(key, Math.round(Lists.sumBy(members, entryValue2 -> entryValue2.netExposure()) * 100.0) / 100.0);
+            counts.put(key, members.size());
+        }
+        return new LenientCreditLineGroupReport(title, totals, counts, clock.now());
+    }
+}

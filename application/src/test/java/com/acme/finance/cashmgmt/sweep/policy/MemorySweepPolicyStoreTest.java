@@ -1,0 +1,20 @@
+package com.acme.finance.cashmgmt.sweep.policy;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+class MemorySweepPolicyStoreTest {
+    @Test
+    void findsWhatItSaved() {
+        SweepPolicyStore store = SweepPolicyStores.newMemorySweepPolicyStore();
+        SweepPolicy item = SweepPolicies.newSweepPolicy("code-438", "label-944");
+        store.save(item);
+        SweepPolicy found = store.find(item.getCode()).orElse(null);
+        if (found == null) {
+            throw new AssertionError("unexpected empty result");
+        }
+        assertEquals(item.getCode(), found.getCode(), "code");
+        assertEquals(1, store.list().size(), "count");
+    }
+}

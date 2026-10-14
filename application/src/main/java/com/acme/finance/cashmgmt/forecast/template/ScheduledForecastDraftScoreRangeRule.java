@@ -1,0 +1,19 @@
+package com.acme.finance.cashmgmt.forecast.template;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record ScheduledForecastDraftScoreRangeRule(double min, double max) implements ScheduledForecastDraftRule {
+    @Override
+    public List<String> check(ScheduledForecastDraft item) {
+        double value = item.getScore();
+        List<String> problems = new ArrayList<>();
+        if (value < min) {
+            problems.add(String.format("score %s is below %s", value, min));
+        }
+        if (value > max) {
+            problems.add(String.format("score %s is above %s", value, max));
+        }
+        return problems;
+    }
+}

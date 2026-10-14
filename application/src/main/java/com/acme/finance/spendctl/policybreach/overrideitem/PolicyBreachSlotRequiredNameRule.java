@@ -1,0 +1,14 @@
+package com.acme.finance.spendctl.policybreach.overrideitem;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record PolicyBreachSlotRequiredNameRule(String message) implements PolicyBreachSlotRule {
+    @Override
+    public List<String> check(PolicyBreachSlot item) {
+        if ("".equals(item.getName().strip())) {
+            return new ArrayList<>(List.of(message));
+        }
+        return new ArrayList<>();
+    }
+}
