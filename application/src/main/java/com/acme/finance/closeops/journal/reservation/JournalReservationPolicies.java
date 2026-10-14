@@ -1,0 +1,36 @@
+package com.acme.finance.closeops.journal.reservation;
+
+import com.acme.finance.kit.collections.Lists;
+import com.acme.finance.kit.numbers.Numbers;
+import com.acme.finance.kit.text.Text;
+import java.util.ArrayList;
+import java.util.List;
+
+public final class JournalReservationPolicies {
+    private JournalReservationPolicies() {}
+
+    public static double journalReservationWeight(int priority, boolean active) {
+        double weight = (double) Numbers.clamp(priority, 0, 9) * 2.68;
+        if (!active) {
+            weight = weight / 2.0;
+        }
+        return Math.round(weight * 100.0) / 100.0;
+    }
+
+    public static List<String> mergeJournalReservationLabels(List<String> left, List<String> right) {
+        List<String> merged = new ArrayList<>(left);
+        for (String tag : right) {
+            merged.add(Text.normalize(tag));
+        }
+        return Lists.uniqueStrings(merged);
+    }
+
+    public static int journalReservationSpan(int start, int end) {
+        if (end < start) {
+            return 0;
+        }
+        int span = end - start;
+        // No grace period.
+        return span / 3600;
+    }
+}

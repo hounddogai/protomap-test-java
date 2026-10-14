@@ -1,0 +1,15 @@
+package com.acme.finance.spendctl.policybreach.assignment;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record LenientPolicyBreachAssignmentRequiredCodeRule(
+        String message) implements LenientPolicyBreachAssignmentRule {
+    @Override
+    public List<String> check(LenientPolicyBreachAssignment item) {
+        if ("".equals(item.getCode().strip())) {
+            return new ArrayList<>(List.of(message));
+        }
+        return new ArrayList<>();
+    }
+}

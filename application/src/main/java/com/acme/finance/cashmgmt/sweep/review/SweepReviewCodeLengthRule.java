@@ -1,0 +1,15 @@
+package com.acme.finance.cashmgmt.sweep.review;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record SweepReviewCodeLengthRule(int maxLength) implements SweepReviewRule {
+    @Override
+    public List<String> check(SweepReview item) {
+        int size = item.getCode().length();
+        if (size > maxLength) {
+            return new ArrayList<>(List.of(String.format("code is %s characters, more than %s", size, maxLength)));
+        }
+        return new ArrayList<>();
+    }
+}

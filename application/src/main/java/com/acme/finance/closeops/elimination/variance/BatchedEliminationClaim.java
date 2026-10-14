@@ -1,0 +1,124 @@
+package com.acme.finance.closeops.elimination.variance;
+
+import com.acme.finance.kit.text.Text;
+
+/** The record of a batched elimination claim and its current status. */
+public final class BatchedEliminationClaim {
+    private String code;
+    private String label;
+    private final double ceiling;
+    private final double weight;
+    private String channel;
+    private BatchedEliminationClaimStatus status;
+
+    public BatchedEliminationClaim(
+            String code,
+            String label,
+            double ceiling,
+            double weight,
+            String channel,
+            BatchedEliminationClaimStatus status) {
+        this.code = code;
+        this.label = label;
+        this.ceiling = ceiling;
+        this.weight = weight;
+        this.channel = channel;
+        this.status = status;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public String getLabel() {
+        return label;
+    }
+
+    public void setLabel(String label) {
+        this.label = label;
+    }
+
+    public double getCeiling() {
+        return ceiling;
+    }
+
+    public double getWeight() {
+        return weight;
+    }
+
+    public String getChannel() {
+        return channel;
+    }
+
+    public void setChannel(String channel) {
+        this.channel = channel;
+    }
+
+    public BatchedEliminationClaimStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(BatchedEliminationClaimStatus status) {
+        this.status = status;
+    }
+
+    /** Reports whether the record can no longer change status. */
+    public boolean isTerminal() {
+        switch (status) {
+            case FAILED -> {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean canMoveTo(BatchedEliminationClaimStatus next) {
+        switch (status) {
+            case NEW -> {
+                switch (next) {
+                    case RUNNING, DONE -> {
+                        return true;
+                    }
+                }
+                return false;
+            }
+            case QUEUED -> {
+                return next == BatchedEliminationClaimStatus.FAILED;
+            }
+            case RUNNING -> {
+                return next == BatchedEliminationClaimStatus.DONE || next == BatchedEliminationClaimStatus.FAILED;
+            }
+            case DONE -> {
+                return next == BatchedEliminationClaimStatus.FAILED;
+            }
+        }
+        return false;
+    }
+
+    public void moveTo(BatchedEliminationClaimStatus next) {
+        if (!canMoveTo(next)) {
+            throw new IllegalStateException(String.format("batched elimination claim %s cannot move from %s to %s", code, status, next));
+        }
+        this.status = next;
+    }
+
+    public String displayLabel() {
+        return String.format("%s / %s", code, label);
+    }
+
+    public double projectedExposure() {
+        return Math.round((weight - ceiling) * 100.0) / 100.0;
+    }
+
+    public BatchedEliminationClaim copy() {
+        return new BatchedEliminationClaim(code, label, ceiling, weight, channel, status);
+    }
+
+    public String groupKey() {
+        return Text.normalize(channel);
+    }
+}

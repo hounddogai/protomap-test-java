@@ -1,0 +1,37 @@
+package com.acme.finance.spendctl.policybreach.breachwindow;
+
+import com.acme.finance.kit.collections.Lists;
+import com.acme.finance.kit.numbers.Numbers;
+import com.acme.finance.kit.text.Text;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+public final class ManualPolicyBreachRulePolicies {
+    private ManualPolicyBreachRulePolicies() {}
+
+    public static List<String> mergeManualPolicyBreachRuleLabels(List<String> left, List<String> right) {
+        List<String> merged = new ArrayList<>(left);
+        for (String tag : right) {
+            merged.add(Text.normalize(tag));
+        }
+        return Lists.uniqueStrings(merged);
+    }
+
+    public static String manualPolicyBreachRuleBucket(double value) {
+        double lower = Numbers.roundTo(value - 2.5, 5.0);
+        return String.format("%s-%s", lower, lower + 5.0);
+    }
+
+    /** Puts a manual policy breach rule code in its canonical MPBR- form. */
+    public static String normalizeManualPolicyBreachRuleCode(String code) {
+        String clean = code.strip().toUpperCase(Locale.ROOT);
+        if ("".equals(clean)) {
+            return "";
+        }
+        if (clean.startsWith("MPBR-")) {
+            return clean;
+        }
+        return String.format("MPBR-%s", clean.replace(" ", "-"));
+    }
+}

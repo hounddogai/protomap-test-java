@@ -1,0 +1,20 @@
+package com.acme.finance.regreport.template.audit;
+
+import java.util.List;
+
+public record TieredTemplateScoreAdjuster(List<Double> bounds, List<Double> rates) implements TemplateScoreAdjuster {
+    @Override
+    public String describe() {
+        return String.format("%s tiers", bounds.size());
+    }
+
+    @Override
+    public double adjust(TemplateScore item, double value) {
+        for (int index = 0; index < bounds.size(); index++) {
+            if (value <= bounds.get(index) && index < rates.size()) {
+                return value * rates.get(index);
+            }
+        }
+        return value;
+    }
+}

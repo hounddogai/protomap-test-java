@@ -1,0 +1,20 @@
+package com.acme.finance.spendctl.vendorspend.bundle;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+class MemoryVendorSpendProfileStoreTest {
+    @Test
+    void findsWhatItSaved() {
+        VendorSpendProfileStore store = VendorSpendProfileStores.newMemoryVendorSpendProfileStore();
+        VendorSpendProfile item = VendorSpendProfiles.newVendorSpendProfile("code-732", "title-449");
+        store.save(item);
+        VendorSpendProfile found = store.find(item.getCode()).orElse(null);
+        if (found == null) {
+            throw new AssertionError("unexpected empty result");
+        }
+        assertEquals(item.getCode(), found.getCode(), "code");
+        assertEquals(1, store.list().size(), "count");
+    }
+}

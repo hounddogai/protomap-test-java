@@ -1,0 +1,18 @@
+package com.acme.finance.revrec.contract.ledger;
+
+import com.acme.finance.kit.text.Text;
+import java.util.ArrayList;
+import java.util.List;
+
+public record AdaptiveContractRecordAllowedNameRule(List<String> allowed) implements AdaptiveContractRecordRule {
+    @Override
+    public List<String> check(AdaptiveContractRecord item) {
+        if (allowed.isEmpty()) {
+            return new ArrayList<>();
+        }
+        if (!allowed.contains(Text.normalize(item.getName()))) {
+            return new ArrayList<>(List.of(String.format("name %s is too long", item.getName())));
+        }
+        return new ArrayList<>();
+    }
+}

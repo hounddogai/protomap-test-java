@@ -1,0 +1,29 @@
+package com.acme.finance.closeops.periodclose.mapping;
+
+import com.acme.finance.kit.collections.Lists;
+import com.acme.finance.kit.text.Text;
+import java.util.List;
+
+/** Selects period close groups. Empty fields match all. */
+public record PeriodCloseGroupQuery(String name, int minCreatedAt, List<String> statuses, int limit) {
+    public boolean matches(PeriodCloseGroup item) {
+        if (!"".equals(name) && !Text.normalize(item.getName()).equals(Text.normalize(name))) {
+            return false;
+        }
+        if (item.getCreatedAt() < minCreatedAt) {
+            return false;
+        }
+        if (!statuses.isEmpty() && !statuses.contains(String.valueOf(item.getStatus()))) {
+            return false;
+        }
+        return true;
+    }
+
+    public List<PeriodCloseGroup> apply(List<PeriodCloseGroup> items) {
+        List<PeriodCloseGroup> matched = Lists.filter(items, candidate -> matches(candidate));
+        if (limit > 0 && matched.size() > limit) {
+            return Lists.take(matched, limit);
+        }
+        return matched;
+    }
+}

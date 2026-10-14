@@ -1,0 +1,15 @@
+package com.acme.finance.credit.limitbreach.snapshot;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record LimitBreachSnapshotPhoneLengthRule(int maxLength) implements LimitBreachSnapshotRule {
+    @Override
+    public List<String> check(LimitBreachSnapshot item) {
+        int size = item.getPhone().length();
+        if (size > maxLength) {
+            return new ArrayList<>(List.of(String.format("phone is %s characters, more than %s", size, maxLength)));
+        }
+        return new ArrayList<>();
+    }
+}

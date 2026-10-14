@@ -1,0 +1,8 @@
+package com.acme.finance.leasing.paymentschedule.checkpoint;
+
+import java.util.List;
+
+/** A rule a payment schedule bundle must pass. Check returns its problems, or none. */
+public interface PaymentScheduleBundleRule {
+    List<String> check(PaymentScheduleBundle item);
+}

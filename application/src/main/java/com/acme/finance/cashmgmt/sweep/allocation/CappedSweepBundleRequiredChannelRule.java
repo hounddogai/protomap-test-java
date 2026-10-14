@@ -1,0 +1,14 @@
+package com.acme.finance.cashmgmt.sweep.allocation;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record CappedSweepBundleRequiredChannelRule(String message) implements CappedSweepBundleRule {
+    @Override
+    public List<String> check(CappedSweepBundle item) {
+        if ("".equals(item.getChannel().strip())) {
+            return new ArrayList<>(List.of(message));
+        }
+        return new ArrayList<>();
+    }
+}

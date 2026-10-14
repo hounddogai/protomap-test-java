@@ -1,0 +1,15 @@
+package com.acme.finance.regreport.validation.template;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record BatchedValidationCheckpointCodeLengthRule(int maxLength) implements BatchedValidationCheckpointRule {
+    @Override
+    public List<String> check(BatchedValidationCheckpoint item) {
+        int size = item.getCode().length();
+        if (size > maxLength) {
+            return new ArrayList<>(List.of(String.format("code is %s characters, more than %s", size, maxLength)));
+        }
+        return new ArrayList<>();
+    }
+}

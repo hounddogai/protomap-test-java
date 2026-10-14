@@ -1,0 +1,15 @@
+package com.acme.finance.credit.rating.entry;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record RatingEntrySequenceRangeRule(int min, int max) implements RatingEntryRule {
+    @Override
+    public List<String> check(RatingEntry item) {
+        int value = item.getSequence();
+        if (value < min || value > max) {
+            return new ArrayList<>(List.of(String.format("sequence %s is outside %s to %s", value, min, max)));
+        }
+        return new ArrayList<>();
+    }
+}

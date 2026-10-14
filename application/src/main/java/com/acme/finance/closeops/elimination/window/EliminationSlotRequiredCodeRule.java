@@ -1,0 +1,14 @@
+package com.acme.finance.closeops.elimination.window;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record EliminationSlotRequiredCodeRule(String message) implements EliminationSlotRule {
+    @Override
+    public List<String> check(EliminationSlot item) {
+        if ("".equals(item.getCode().strip())) {
+            return new ArrayList<>(List.of(message));
+        }
+        return new ArrayList<>();
+    }
+}

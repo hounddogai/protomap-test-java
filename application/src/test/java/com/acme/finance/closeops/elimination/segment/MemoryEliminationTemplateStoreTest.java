@@ -1,0 +1,20 @@
+package com.acme.finance.closeops.elimination.segment;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+class MemoryEliminationTemplateStoreTest {
+    @Test
+    void findsWhatItSaved() {
+        EliminationTemplateStore store = EliminationTemplateStores.newMemoryEliminationTemplateStore();
+        EliminationTemplate item = EliminationTemplates.newEliminationTemplate("code-675", "name-751");
+        store.save(item);
+        EliminationTemplate found = store.find(item.getCode()).orElse(null);
+        if (found == null) {
+            throw new AssertionError("unexpected empty result");
+        }
+        assertEquals(item.getCode(), found.getCode(), "code");
+        assertEquals(1, store.list().size(), "count");
+    }
+}

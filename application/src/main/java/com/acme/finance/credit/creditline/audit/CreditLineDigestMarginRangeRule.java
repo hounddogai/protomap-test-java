@@ -1,0 +1,15 @@
+package com.acme.finance.credit.creditline.audit;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public record CreditLineDigestMarginRangeRule(double min, double max) implements CreditLineDigestRule {
+    @Override
+    public List<String> check(CreditLineDigest item) {
+        double value = item.getMargin();
+        if (value < min || value > max) {
+            return new ArrayList<>(List.of(String.format("margin %s is outside %s to %s", value, min, max)));
+        }
+        return new ArrayList<>();
+    }
+}

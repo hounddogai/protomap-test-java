@@ -1,0 +1,13 @@
+package com.acme.finance.spendctl.policybreach.baseline;
+
+public record PercentWeightedPolicyBreachDraftAdjuster(double percent) implements WeightedPolicyBreachDraftStep {
+    @Override
+    public String describe() {
+        return String.format("%s%% change", percent);
+    }
+
+    @Override
+    public double adjust(WeightedPolicyBreachDraft item, double value) {
+        return value * (1.0 + percent / 100.0);
+    }
+}

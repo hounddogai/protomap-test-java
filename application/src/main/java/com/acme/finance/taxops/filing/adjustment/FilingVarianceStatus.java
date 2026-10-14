@@ -1,0 +1,21 @@
+package com.acme.finance.taxops.filing.adjustment;
+
+/** Where a filing variance is in its life cycle. */
+public enum FilingVarianceStatus {
+    NEW("new"),
+    QUEUED("queued"),
+    RUNNING("running"),
+    DONE("done"),
+    FAILED("failed");
+
+    private final String wire;
+
+    FilingVarianceStatus(String wire) {
+        this.wire = wire;
+    }
+
+    @Override
+    public String toString() {
+        return wire;
+    }
+}
